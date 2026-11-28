@@ -17,6 +17,7 @@
   <a href="https://transparency-register.europa.eu/apply-or-update/organisation-detail_en?id=6754991107431-09"><img src="https://img.shields.io/badge/EU_Transparency_Register-6754991107431--09-003399?style=for-the-badge&labelColor=080909" alt="EU Transparency Register 6754991107431-09" /></a>
   <a href="https://doi.org/10.5281/zenodo.24295340"><img src="https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24295340-1B2226?style=for-the-badge&labelColor=080909" alt="Zenodo DOI 10.5281/zenodo.24295340" /></a>
   <a href="https://orcid.org/0009-0002-1713-9490"><img src="https://img.shields.io/badge/ORCID-0009--0002--1713--9490-A6CE39?style=for-the-badge&labelColor=080909" alt="ORCID 0009-0002-1713-9490" /></a>
+  <a href="https://www.linkedin.com/company/zkbom/"><img src="https://img.shields.io/badge/LinkedIn-ZKBOM-0A66C2?style=for-the-badge&labelColor=080909" alt="LinkedIn ZKBOM" /></a>
 </p>
 
 <p align="center">
@@ -163,4 +164,5 @@ Operated and maintained in Germany by **[SKOPION Intelligence](https://skopion.d
 - **EU Transparency Register:** [`6754991107431-09`](https://transparency-register.europa.eu/apply-or-update/organisation-detail_en?id=6754991107431-09)
 - **Research Provenance:** Zenodo DOI [`10.5281/zenodo.24295340`](https://doi.org/10.5281/zenodo.24295340) · ORCID [`0009-0002-1713-9490`](https://orcid.org/0009-0002-1713-9490)
 - **Security Contact (RFC 9116):** [`security@zkbom.com`](mailto:security@zkbom.com) · [`https://zkbom.com/.well-known/security.txt`](https://zkbom.com/.well-known/security.txt)
+- **Official Channels:** [`zkbom.com`](https://zkbom.com) · [`LinkedIn (ZKBOM)`](https://www.linkedin.com/company/zkbom/) · [`RSS Releases`](https://zkbom.com/feed.xml)
 - **Ecosystem Hub:** [skopion.de](https://skopion.de) · [crasteps.eu](https://crasteps.eu) · [nis2steps.eu](https://nis2steps.eu) · [aiactsteps.eu](https://aiactsteps.eu) · [versionsec.com](https://versionsec.com)
