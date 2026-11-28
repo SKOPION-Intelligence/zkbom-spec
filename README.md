@@ -52,7 +52,7 @@ flowchart LR
     A["Supplier Private BOMs<br/>CycloneDX 1.6/1.7 · SPDX 2.3/3.0.1<br/>CBOM · AI-BOM · OpenVEX v0.2"] -->|"Local build · Zero raw upload"| B["Prover & Signing Custody<br/>128-bit Winterfell STARK + BN254 Poseidon<br/>FIPS 204 ML-DSA-87 + Ed25519 + RFC 3161 TSA"]
     B -->|"Portable cryptographic envelope"| C["ZK-SBOM-PASSPORT v7.4.0<br/>zk-sbom-passport/v1 + EU CRA Dossier<br/>SD-JWT VC + Bitstring Status List"]
     C -->|"Pinned roots: zk-sbom-trust-pins/v1"| D["Air-Gapped Browser Verifier<br/>1.13 MB HTML · 545 KB STARK WASM<br/>CSP connect-src 'none' · 0 B Egress"]
-    D -->|"44.1 ms deterministic verify"| E["Audit Verdict<br/>PASS / WARN / FAIL + SHA-256 Receipt<br/>+ Pinned Root Attestation"]
+    D -->|"Deterministic local verify"| E["Audit Verdict<br/>PASS / WARN / FAIL + SHA-256 Receipt<br/>+ Pinned Root Attestation"]
 
     classDef voidNode fill:#080909,stroke:#273634,color:#E6F1EF,stroke-width:1.5px;
     classDef mintNode fill:#131616,stroke:#00E5A0,color:#E6F1EF,stroke-width:2px;
@@ -131,7 +131,7 @@ Metrics below reflect the pre-release engineering gate for protocol version `7.4
 - **Sequential Verification Gate:** `22/22` test suites (`80/80` tests `PASS`, `0` skipped, `0` failed) across `12` completed multi-model adversarial audit rounds.
 - **Zero-CVE Dependency & Rust Hygiene:** `0` npm vulnerabilities (`npm audit`), `0` Cargo advisories across `56` native and `51` `wasm32-unknown-unknown` Rust crates, `0` Clippy warnings (`-D warnings`).
 - **Deterministic Parser Fuzzing:** `5,200` fuzz cases (`10,350` controlled fail-closed rejections across BN254 Poseidon, RFC 3161 ASN.1 DER, SD-JWT, Bitstring Status List, DID, and TAR parsers).
-- **Load & Verification Speed:** `120/120` concurrent HTTP load checks at `38.4 RPS` with token-bucket/semaphore backpressure; `44.1 ms` observed browser STARK proof verification against `[PINNED_ROOTS]` (`0 B` egress).
+- **Load & Verification Speed:** `120/120` concurrent HTTP load checks at `38.4 RPS` with token-bucket/semaphore backpressure; `44.1 ms` observed reference benchmark in Chromium WASM for STARK proof verification against `[PINNED_ROOTS]` (`0 B` egress; runtime scales with client CPU).
 
 ---
 
