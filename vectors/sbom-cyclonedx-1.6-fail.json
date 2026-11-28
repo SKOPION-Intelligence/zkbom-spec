@@ -1,0 +1,53 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:7f8e9d0c-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-23T12:05:00Z",
+    "authors": [
+      {
+        "name": "Legacy Pipeline Fixture"
+      }
+    ],
+    "supplier": {
+      "name": "Legacy Unverified Vendor"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "log4j-core-2.14.1",
+      "name": "log4j-core",
+      "version": "2.14.1",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8b7df143d91c716ecfa5fc1730022f6b421b05cedee8fd52b1fc65a96030ad52"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "restricted-copyleft-core-1.0.0",
+      "name": "restricted-copyleft-core",
+      "version": "1.0.0",
+      "purl": "pkg:generic/example/restricted-copyleft-core@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "AGPL-3.0-only"
+          }
+        }
+      ]
+    }
+  ]
+}

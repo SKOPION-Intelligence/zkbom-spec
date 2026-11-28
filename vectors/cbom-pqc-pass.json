@@ -1,0 +1,53 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-23T12:10:00Z",
+    "authors": [
+      {
+        "name": "Synthetic Cryptography Audit Fixture",
+        "email": "crypto-audit@supplier.example.invalid"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "passport-signing-pqc",
+      "version": "1.0.0",
+      "purl": "pkg:generic/example/ml-dsa-87-signer@1.0.0",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "87",
+          "nistQuantumSecurityLevel": 5
+        },
+        "algorithms": [
+          "ML-DSA-87",
+          "SHA-384"
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "transport-kem-pqc",
+      "version": "1.0.0",
+      "purl": "pkg:generic/example/ml-kem-1024@1.0.0",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "1024",
+          "nistQuantumSecurityLevel": 5
+        },
+        "algorithms": [
+          "ML-KEM-1024",
+          "AES-256-GCM"
+        ]
+      }
+    }
+  ]
+}

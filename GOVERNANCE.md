@@ -1,0 +1,51 @@
+# ZKBOM Open Standard Governance & IP Boundary
+
+## 1. Stewardship & Legal Operator
+
+The **ZKBOM** protocol (`ZK-SBOM-PASSPORT v7.4.0`) is developed, maintained, and governed in Germany by:
+
+- **Operator / Maintainer:** SKOPION Intelligence (`Einzelunternehmen`)
+- **Owner / Principal Investigator:** Bartosz Joachimiak
+- **Address:** Nobelstr. 3-5, 41189 Mönchengladbach, Germany
+- **Tax & Business Identifiers:** VAT ID (§ 27a UStG) `DE297106209` · Business ID (§ 139c AO) `DE297106209-00001`
+- **European Institutional Identifiers:** EU Horizon Europe PIC `861665939` · EU Transparency Register [`6754991107431-09`](https://transparency-register.europa.eu/apply-or-update/organisation-detail_en?id=6754991107431-09) · BSFZ R&D Seal 2026 (§ 2 FZulG)
+- **Scientific Provenance:** Zenodo DOI [`10.5281/zenodo.24295340`](https://doi.org/10.5281/zenodo.24295340) · ORCID [`0009-0002-1713-9490`](https://orcid.org/0009-0002-1713-9490)
+- **Primary Contact:** [`hello@zkbom.com`](mailto:hello@zkbom.com) · Enterprise & Partnerships: [`partners@zkbom.com`](mailto:partners@zkbom.com) · Security: [`security@zkbom.com`](mailto:security@zkbom.com)
+
+---
+
+## 2. Explicit Open Standard vs Commercial IP Boundary
+
+ZKBOM preserves ecosystem neutrality by keeping **verification, wire interoperability, and policy conformance schemas strictly open**, while retaining commercial implementation IP under SKOPION Intelligence:
+
+### Covered by `Apache-2.0` (`LICENSE`)
+- All protocol specification documents in [`spec/`](./spec/)
+- Canonical JSON Schemas and OpenAPI 3.1 contracts in [`schemas/`](./schemas/) (`https://zkbom.com/schemas/`)
+- Synthetic conformance test vectors in [`vectors/`](./vectors/)
+- Published air-gapped browser verifier release bundles (`zkbom-airgapped-verifier-v7.4.html`) and zero-upload client-side validators on `https://zkbom.com`
+
+### Proprietary Commercial Intellectual Property (SKOPION Intelligence — Not Licensed Under Apache-2.0)
+- Commercial `zkpass` Prover engine, CI/CD runner distributions, and Rust STARK/Poseidon prover source code
+- Enterprise Kubernetes ValidatingAdmissionWebhook, Helm charts, Terraform IaC modules, and MCP server operators
+- Managed Tier-2 Confidential TEE Anchor Portal (Intel TDX / AMD SEV-SNP automated continuous re-proving & multi-tenant SCITT infrastructure)
+- Tier-3 Zero-Source binary & firmware forensic decomposition pipelines and attestation engagements
+
+Independent third parties may implement compatible verifiers and tools strictly against the published `Apache-2.0` schemas and specification, subject to trademark rules below.
+
+---
+
+## 3. Trademarks & Attribution
+
+**ZKBOM**, **ZK-SBOM-PASSPORT**, and **SKOPION Intelligence** remain trademarks/trade names of Bartosz Joachimiak / SKOPION Intelligence. Under Section 6 of the Apache License 2.0, permission to use the specification and schemas does not grant endorsement or right to present commercial derivatives as official SKOPION-attested products or Tier-2/Tier-3 outputs without written authorization.
+
+---
+
+## 4. Specification Proposals & Issue Intake
+
+Community feedback on schema clarity, EU CRA / BSI TR-03183-2 / ESPR / AI Act field mappings, or interoperability vectors should be submitted via GitHub Issues in `SKOPION-Intelligence/zkbom-spec`. Undisclosed cryptographic or verifier security vulnerabilities MUST be reported privately per [`SECURITY.md`](./SECURITY.md).
+
+---
+
+## 5. Statutory Regulatory Boundary (EU CRA / NIS-2 / AI Act)
+
+Deterministic cryptographic verification under `ZK-SBOM-PASSPORT` proves artifact integrity and policy satisfaction at timestamp *T* against pinned cryptographic policy bundles. It does not constitute legal advice and **does not replace mandatory conformity assessment by an accredited EU Cyber Resilience Act Notified Body** for Class II or Critical products under Regulation (EU) 2024/2847.

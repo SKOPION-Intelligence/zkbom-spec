@@ -1,0 +1,234 @@
+openapi: 3.1.0
+info:
+  title: ZK-SBOM-PASSPORT Anchor Portal & SCITT Transparency API
+  version: 7.3.0
+  description: >
+    Zero-knowledge Multi-BOM compliance verification portal supporting 128-bit Formal ZK-Blinded
+    Post-Quantum Winterfell FRI/STARK (CWE-789 pre-validated), CNSA 2.0 Category 3/5 (ML-DSA-65/87),
+    EU ESPR SD-JWT VC + GS1 Digital Link, RFC 3161 TSA Audit Dossiers, W3C BitstringStatusList,
+    did:key/did:web, hardware silicon quotes (Intel TDX v4, AMD SEV-SNP, AWS Nitro),
+    PostgreSQL 16 FORCE RLS multi-tenancy, token-bucket/semaphore guards, and RFC 9162 SCITT consistency proofs.
+servers:
+  - url: http://127.0.0.1:8788
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Scoped API key (`zkp_<48hex>`) or verified OIDC JWT
+paths:
+  /healthz:
+    get:
+      summary: Liveness & persistence status
+      responses:
+        "200":
+          description: Portal health and PQ mode
+  /metrics:
+    get:
+      summary: Prometheus text exposition metrics
+      responses:
+        "200":
+          description: Prometheus counters and gauges
+  /openapi.yaml:
+    get:
+      summary: OpenAPI 3.1 specification
+      responses:
+        "200":
+          description: OpenAPI YAML document
+  /api/auth/oidc-config:
+    get:
+      summary: Public OIDC discovery & PKCE client configuration for browser login UI
+      responses:
+        "200":
+          description: OIDC configuration (`enabled: true` with issuer/client_id/endpoints, or `enabled: false`)
+        "503":
+          description: Upstream OIDC discovery unavailable
+  /api/anchor/matrix:
+    get:
+      summary: Fetch authenticated tenant vendor matrix and Tier-3 queue
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Tenant compliance matrix
+  /api/anchor/verify-submit:
+    post:
+      summary: Cryptographically verify and record a supplier passport
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Verification succeeded (GREEN or AMBER_VEX)
+        "422":
+          description: Fail-closed verification error (RED_FAIL)
+  /api/anchor/verify-composite:
+    post:
+      summary: Cryptographically verify and record a supply-chain composite passport DAG
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Composite verification succeeded
+        "422":
+          description: Fail-closed verification error
+  /api/anchor/verify-vc:
+    post:
+      summary: Cryptographically verify and record a W3C Verifiable Credential 2.0 EU DPP
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: W3C VC verification succeeded
+        "422":
+          description: Fail-closed verification error
+  /api/anchor/verify-sd-jwt:
+    post:
+      summary: Verify and record an EU ESPR RFC 9901 SD-JWT VC with GS1 Digital Link
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: SD-JWT VC verification succeeded
+        "422":
+          description: Fail-closed verification error
+  /api/anchor/verify-dossier:
+    post:
+      summary: Cryptographically verify an EU CRA Audit Dossier bundle
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Audit Dossier verification succeeded
+        "422":
+          description: Fail-closed verification error
+  /api/admin/keys:
+    get:
+      summary: List tenant API key metadata (hash prefixes, roles, labels, revocation timestamps)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Tenant API key list
+    post:
+      summary: Issue a new tenant-scoped RBAC API key (token returned once)
+      security:
+        - BearerAuth: []
+      responses:
+        "201":
+          description: Scoped API key provisioned
+  /api/admin/keys/revoke:
+    post:
+      summary: Revoke a tenant API key by SHA-256 hash prefix (blocks caller self-revocation)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: API key revoked
+  /api/audit/entries:
+    get:
+      summary: Fetch recent tenant-scoped WORM audit entries
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+      responses:
+        "200":
+          description: Recent WORM audit entries
+  /api/anchor/export:
+    get:
+      summary: Export authenticated tenant vendor compliance matrix, Tier-3 queue, and audit chain integrity status (JSON or CSV)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: format
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [json, csv]
+      responses:
+        "200":
+          description: Exported tenant compliance report
+  /api/anchor/revoke:
+    post:
+      summary: Revoke a compliance passport or signing key ID
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Revocation recorded and signed StatusList returned
+  /api/revocations.json:
+    get:
+      summary: Signed tenant revocation status list
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Signed revocation-list/v1 document
+  /api/status-list.json:
+    get:
+      summary: Signed W3C BitstringStatusListCredential v1.0 for authenticated tenant
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Signed BitstringStatusListCredential document
+  /.well-known/did.json:
+    get:
+      summary: Portal W3C DID Document exposing verification keys for did:web validation
+      responses:
+        "200":
+          description: W3C DID Document JSON
+  /api/audit/verify:
+    get:
+      summary: Verify immutable WORM SHA-256 audit hash chain
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Audit chain integrity report
+  /api/tier3/request:
+    post:
+      summary: Escalate legacy binary to T3 zero-source extraction queue
+      security:
+        - BearerAuth: []
+      responses:
+        "201":
+          description: Tier-3 ticket created
+  /api/scitt/sth:
+    get:
+      summary: Current SCITT Signed Tree Head
+      responses:
+        "200":
+          description: Signed RFC 9162 STH
+  /api/scitt/consistency:
+    get:
+      summary: RFC 9162 logarithmic consistency proof between tree sizes
+      parameters:
+        - name: first
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: second
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Consistency proof path
+  /api/scitt/register:
+    post:
+      summary: Register verified passport in persistent SCITT log (JSON + COSE_Sign1)
+      security:
+        - BearerAuth: []
+      responses:
+        "201":
+          description: Inclusion receipt and COSE_Sign1 bytes
