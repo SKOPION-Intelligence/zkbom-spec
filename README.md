@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://zkbom.com/spec"><img src="https://img.shields.io/badge/Protocol-v7.4.0-00E5A0?style=for-the-badge&labelColor=080909" alt="Protocol v7.4.0" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/Standard-Apache--2.0-00E5A0?style=for-the-badge&labelColor=080909" alt="Standard License Apache-2.0" /></a>
-  <a href="./spec/ZK-SBOM-PASSPORT-V7.md"><img src="https://img.shields.io/badge/ZK_Proof-128--bit_Winterfell_STARK-131616?style=for-the-badge&labelColor=080909" alt="128-bit Winterfell STARK" /></a>
-  <a href="./spec/ZK-SBOM-PASSPORT-V7.md"><img src="https://img.shields.io/badge/PQ_Signature-FIPS_204_ML--DSA--87-131616?style=for-the-badge&labelColor=080909" alt="FIPS 204 ML-DSA-87" /></a>
-  <a href="https://zkbom.com/verify"><img src="https://img.shields.io/badge/Air--Gap_Verifier-0_B_Egress-00E5A0?style=for-the-badge&labelColor=080909" alt="Air-Gapped Verifier 0 B Egress" /></a>
+  <a href="https://zkbom.com/spec"><img src="https://img.shields.io/badge/Protocol-v7.4.0-00E5FF?style=for-the-badge&labelColor=080909" alt="Protocol v7.4.0" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/Standard-Apache--2.0-00E5FF?style=for-the-badge&labelColor=080909" alt="Standard License Apache-2.0" /></a>
+  <a href="./spec/ZK-SBOM-PASSPORT-V7.md"><img src="https://img.shields.io/badge/ZK_Proof-128--bit_Winterfell_STARK-0F1722?style=for-the-badge&labelColor=080909" alt="128-bit Winterfell STARK" /></a>
+  <a href="./spec/ZK-SBOM-PASSPORT-V7.md"><img src="https://img.shields.io/badge/PQ_Signature-FIPS_204_ML--DSA--87-0F1722?style=for-the-badge&labelColor=080909" alt="FIPS 204 ML-DSA-87" /></a>
+  <a href="https://zkbom.com/verify"><img src="https://img.shields.io/badge/Air--Gap_Verifier-0_B_Egress-00E5FF?style=for-the-badge&labelColor=080909" alt="Air-Gapped Verifier 0 B Egress" /></a>
 </p>
 
 <p align="center">
@@ -54,10 +54,10 @@ flowchart LR
     C -->|"Pinned roots: zk-sbom-trust-pins/v1"| D["Air-Gapped Browser Verifier<br/>1.13 MB HTML · 545 KB STARK WASM<br/>CSP connect-src 'none' · 0 B Egress"]
     D -->|"Deterministic local verify"| E["Audit Verdict<br/>PASS / WARN / FAIL + SHA-256 Receipt<br/>+ Pinned Root Attestation"]
 
-    classDef voidNode fill:#080909,stroke:#273634,color:#E6F1EF,stroke-width:1.5px;
-    classDef mintNode fill:#131616,stroke:#00E5A0,color:#E6F1EF,stroke-width:2px;
+    classDef voidNode fill:#080909,stroke:#223644,color:#EBF7F7,stroke-width:1.5px;
+    classDef cyanNode fill:#0A0E14,stroke:#00E5FF,color:#EBF7F7,stroke-width:2px;
     class A,B voidNode;
-    class C,D,E mintNode;
+    class C,D,E cyanNode;
 ```
 
 ---
