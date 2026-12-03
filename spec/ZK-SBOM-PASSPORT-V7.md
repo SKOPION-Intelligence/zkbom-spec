@@ -85,6 +85,7 @@ Published air-gapped releases (see [`../verify/SHA256SUMS.txt`](../verify/SHA256
 - Single self-contained HTML artifact (`1,184,249 B` in `v7.4.0`, zero external fonts, scripts, images, or remote fetch calls).
 - Declarative `<meta http-equiv="Content-Security-Policy">` prohibiting outbound network (`connect-src 'none'`, `worker-src blob:` for the bundled `545,381 B` zero-import Rust Winterfell STARK WebAssembly module).
 - Offline browser verification parity across PQ STARK, PLONK BN254, `Ed25519` + `ML-DSA-65/87`, `SD-JWT VC`, RFC 9162 consistency proofs, RFC 3161 TSA DER chains, and EU CRA Audit Dossiers.
+- **Component Licensing & Verification-Only Scope:** SKOPION-authored verifier components designated for open release use Apache-2.0; bundled third-party components retain their own licenses (the downloadable verifier bundles snarkjs 0.7.6 under GPL-3.0). Public examples and the offline verifier verify existing passports only and do not generate or issue new passports.
 
 ---
 
