@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: ZK-SBOM-PASSPORT Anchor Portal & SCITT Transparency API
-  version: 7.3.0
+  version: 7.4.0
   description: >
     Zero-knowledge Multi-BOM compliance verification portal supporting 128-bit Formal ZK-Blinded
     Post-Quantum Winterfell FRI/STARK (CWE-789 pre-validated), CNSA 2.0 Category 3/5 (ML-DSA-65/87),

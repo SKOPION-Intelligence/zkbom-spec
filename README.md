@@ -99,7 +99,7 @@ curl -fsSL  https://zkbom.com/downloads/SHA256SUMS.txt | sha256sum -c -
 Expected pinned digest inside [`verify/SHA256SUMS.txt`](./verify/SHA256SUMS.txt):
 
 ```text
-8f3414f8b39f7de759e3150954faac9208c768772749cb7f2a6f1bcc5735af55  zkbom-airgapped-verifier-v7.4.html
+39a32595845bbc422942db4d8d730c164da9d1686ca22f0fe9b1101a0f2e493e  zkbom-airgapped-verifier-v7.4.html
 ```
 
 Online zero-upload validators (executing 100% locally inside browser WebCrypto/WASM with `0 B` server transmission):
