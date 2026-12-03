@@ -134,6 +134,7 @@ Metrics below reflect the pre-release engineering gate for protocol version `7.4
 - **Zero-CVE Dependency & Rust Hygiene:** `0` npm vulnerabilities (`npm audit`), `0` Cargo advisories across `56` native and `51` `wasm32-unknown-unknown` Rust crates, `0` Clippy warnings (`-D warnings`).
 - **Deterministic Parser Fuzzing:** `5,200` fuzz cases (`10,350` controlled fail-closed rejections across BN254 Poseidon, RFC 3161 ASN.1 DER, SD-JWT, Bitstring Status List, DID, and TAR parsers).
 - **Load & Verification Speed:** `120/120` concurrent HTTP load checks at `38.4 RPS` with token-bucket/semaphore backpressure; `44.1 ms` observed reference benchmark in Chromium WASM for STARK proof verification against `[PINNED_ROOTS]` (`0 B` egress; runtime scales with client CPU).
+- **Third-Party CBOM Interoperability ([`vectors/`](./vectors/)):** Strict CycloneDX `1.6` conformance validated against unmodified upstream [`PQCA/cbomkit`](https://github.com/PQCA/cbomkit) (`Apache-2.0`) reference exports (`flick`, `kafka`, `keycloak`).
 
 ---
 
