@@ -22,7 +22,9 @@ ZKBOM preserves ecosystem neutrality by keeping **verification, wire interoperab
 - All protocol specification documents in [`spec/`](./spec/)
 - Canonical JSON Schemas and OpenAPI 3.1 contracts in [`schemas/`](./schemas/) (`https://zkbom.com/schemas/`)
 - Synthetic conformance test vectors in [`vectors/`](./vectors/)
-- Published air-gapped browser verifier release bundles (`zkbom-airgapped-verifier-v7.4.html`) and zero-upload client-side validators on `https://zkbom.com`
+- SKOPION-authored components designated for Apache-2.0 release in the air-gapped verifier and zero-upload browser validators.
+
+Bundled third-party components retain their own licenses. The downloadable verifier (`zkbom-airgapped-verifier-v7.4.html`) includes snarkjs 0.7.6, distributed under [GPL-3.0](https://github.com/iden3/snarkjs/blob/v0.7.6/COPYING).
 
 ### Proprietary Commercial Intellectual Property (SKOPION Intelligence — Not Licensed Under Apache-2.0)
 - Commercial `zkpass` Prover engine, CI/CD runner distributions, and Rust STARK/Poseidon prover source code

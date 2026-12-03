@@ -145,8 +145,8 @@ ZKBOM maintains a strict institutional boundary between the **open verification 
 | Deliverable / Capability | License & Governance | Distribution |
 | :--- | :--- | :--- |
 | **Open Specification (`v7.4.0`), JSON/OpenAPI Schemas & Test Vectors** | **`Apache-2.0`** ([LICENSE](./LICENSE)) | [`SKOPION-Intelligence/zkbom-spec`](https://github.com/SKOPION-Intelligence/zkbom-spec) · [`zkbom.com/spec`](https://zkbom.com/spec) |
-| **Air-Gapped HTML Verifier (`v7.4`) & Zero-Upload Browser Validators** | **`Apache-2.0`** (Offline Verification Surface) | [`zkbom.com/verify`](https://zkbom.com/verify) · [`zkbom.com/downloads/`](https://zkbom.com/verify) |
-| **Enterprise Prover CLI/CI Runner & Kubernetes/Helm/Terraform/MCP Operators** | **Commercial** (Proprietary — **SKOPION Intelligence**) | Licensed enterprise onboarding via [hello@zkbom.com](mailto:hello@zkbom.com) / [`zkbom.com/#contact`](https://zkbom.com/#contact) |
+| **Air-Gapped HTML Verifier (`v7.4`) & Zero-Upload Browser Validators** | `Apache-2.0` for SKOPION components designated under that license. The verifier also includes third-party components such as [snarkjs 0.7.6 (`GPL-3.0`)](https://github.com/iden3/snarkjs/blob/v0.7.6/COPYING) | [`zkbom.com/verify`](https://zkbom.com/verify) · [`zkbom.com/downloads/`](https://zkbom.com/verify) |
+| **Enterprise Prover CLI/CI Runner & Kubernetes/Helm/Terraform/MCP Operators** | **Commercial** (Proprietary — **SKOPION Intelligence**) | First contact by email without attachments. The parties sign an NDA before exchanging non-public technical details or files. [hello@zkbom.com](mailto:hello@zkbom.com) / [`zkbom.com/#contact`](https://zkbom.com/#contact) |
 | **Tier-2 Managed Confidential TEE Anchor Portal (Intel TDX / AMD SEV-SNP)** | **Commercial** (Early Access — **SKOPION Intelligence**) | Managed multi-tenant re-proving & SCITT anchoring ([`partners@zkbom.com`](mailto:partners@zkbom.com)) |
 | **Tier-3 Zero-Source Binary & Firmware Forensics** | **Commercial Engagement** (**SKOPION Intelligence**, Germany) | Deterministic binary reconstruction & CRA Audit Dossier sealing via [`skopion.de`](https://skopion.de) |
 
