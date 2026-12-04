@@ -24,7 +24,7 @@ ZKBOM preserves ecosystem neutrality by keeping **verification, wire interoperab
 - Synthetic conformance test vectors in [`vectors/`](./vectors/)
 - SKOPION-authored components designated for Apache-2.0 release in the air-gapped verifier and zero-upload browser validators.
 
-Bundled third-party components retain their own licenses. The downloadable verifier (`zkbom-airgapped-verifier-v7.4.html`) includes snarkjs 0.7.6, distributed under [GPL-3.0](https://github.com/iden3/snarkjs/blob/v0.7.6/COPYING).
+Bundled third-party components retain their own licenses. The primary PQ-only verifier (`zkbom-airgapped-verifier-v7.4-pq.html`) removes all classical BN254/`snarkjs` code and ships strictly under Apache-2.0 / MIT compatible third-party cryptography; the legacy hybrid verifier (`zkbom-airgapped-verifier-v7.4.html`) additionally includes snarkjs 0.7.6, distributed under [GPL-3.0](https://github.com/iden3/snarkjs/blob/v0.7.6/COPYING). Both bundles verify existing artifacts offline only and do not generate or issue passports.
 
 ### Proprietary Commercial Intellectual Property (SKOPION Intelligence — Not Licensed Under Apache-2.0)
 - Commercial `zkpass` Prover engine, CI/CD runner distributions, and Rust STARK/Poseidon prover source code
@@ -50,4 +50,4 @@ Community feedback on schema clarity, EU CRA / BSI TR-03183-2 / ESPR / AI Act fi
 
 ## 5. Statutory Regulatory Boundary (EU CRA / NIS-2 / AI Act)
 
-Deterministic cryptographic verification under `ZK-SBOM-PASSPORT` proves artifact integrity and policy satisfaction at timestamp *T* against pinned cryptographic policy bundles. It does not constitute legal advice and **does not replace mandatory conformity assessment by an accredited EU Cyber Resilience Act Notified Body** for Class II or Critical products under Regulation (EU) 2024/2847.
+Deterministic cryptographic verification under `ZK-SBOM-PASSPORT` proves artifact integrity and policy satisfaction at timestamp *T* against pinned cryptographic policy bundles. It does not constitute legal advice and **does not replace mandatory conformity assessment by an accredited EU Cyber Resilience Act Notified Body** for Class II, Critical products, or Class I where required under Art. 32(2) of Regulation (EU) 2024/2847.

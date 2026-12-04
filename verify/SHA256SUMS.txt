@@ -1,4 +1,5 @@
 39a32595845bbc422942db4d8d730c164da9d1686ca22f0fe9b1101a0f2e493e  zkbom-airgapped-verifier-v7.4.html
+0c81f371af6013d23ff95f5b2f3fd27e87f437c9adf1bbf1a9f27a8d96c44df4  zkbom-airgapped-verifier-v7.4-pq.html
 3b21860dd2d9b687c65d504df40e92cf7a66f2fe739023a130413bbb455ee2cd  ../schemas/composite-passport-v1.schema.json
 f595ba3bc081c4a6fc67142af2a18a355b9e3778e9ad5a15f08480163150c881  ../schemas/eu-cra-audit-dossier-v1.schema.json
 c6e2343678946a0ef23df30d4f86c46c8d49c07ebc18849c88ca49406cb20240  ../schemas/eu-dpp-vc-v2.schema.json

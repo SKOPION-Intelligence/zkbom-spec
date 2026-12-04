@@ -87,19 +87,23 @@ cd schemas && sha256sum -c SHA256SUMS.txt
 
 ## Offline Air-Gapped Verifier Verification
 
-Every release publishes a standalone, single-file offline HTML verifier (`1,184,249` bytes, bundling a `545,381`-byte zero-import Rust Winterfell STARK WebAssembly module) designed for classified or air-gapped procurement stations with `Content-Security-Policy: connect-src 'none'`.
+Every release publishes two standalone, single-file offline HTML verifiers (both embedding the `545,381`-byte zero-import Rust Winterfell STARK WebAssembly module) designed for classified or air-gapped procurement stations with `Content-Security-Policy: connect-src 'none'`:
+- **`zkbom-airgapped-verifier-v7.4-pq.html`** (`854,921` bytes — **Primary PQ-Only, Zero-GPL**): strips classical BN254 PLONK/`snarkjs` dependencies and verifies PQ STARK + ML-DSA-87/65 artifacts under permissive Apache-2.0 / MIT third-party cryptography.
+- **`zkbom-airgapped-verifier-v7.4.html`** (`1,184,249` bytes — **Legacy Hybrid**): additionally bundles `snarkjs 0.7.6` (`GPL-3.0`) for backwards-compatible PLONK BN254 checks.
 
-Verify authenticity before moving the artifact onto an offline workstation:
+Both bundles validate existing artifacts offline only and do not generate or issue passports. Verify authenticity before moving either artifact onto an offline workstation:
 
 ```bash
+curl -fsSLO https://zkbom.com/downloads/zkbom-airgapped-verifier-v7.4-pq.html
 curl -fsSLO https://zkbom.com/downloads/zkbom-airgapped-verifier-v7.4.html
-curl -fsSL  https://zkbom.com/downloads/SHA256SUMS.txt | sha256sum -c -
+curl -fsSL  https://zkbom.com/downloads/SHA256SUMS.txt | sha256sum -c - --ignore-missing
 ```
 
-Expected pinned digest inside [`verify/SHA256SUMS.txt`](./verify/SHA256SUMS.txt):
+Expected pinned digests inside [`verify/SHA256SUMS.txt`](./verify/SHA256SUMS.txt):
 
 ```text
 39a32595845bbc422942db4d8d730c164da9d1686ca22f0fe9b1101a0f2e493e  zkbom-airgapped-verifier-v7.4.html
+0c81f371af6013d23ff95f5b2f3fd27e87f437c9adf1bbf1a9f27a8d96c44df4  zkbom-airgapped-verifier-v7.4-pq.html
 ```
 
 Online zero-upload validators (executing 100% locally inside browser WebCrypto/WASM with `0 B` server transmission):
@@ -145,7 +149,7 @@ ZKBOM maintains a strict institutional boundary between the **open verification 
 | Deliverable / Capability | License & Governance | Distribution |
 | :--- | :--- | :--- |
 | **Open Specification (`v7.4.0`), JSON/OpenAPI Schemas & Test Vectors** | **`Apache-2.0`** ([LICENSE](./LICENSE)) | [`SKOPION-Intelligence/zkbom-spec`](https://github.com/SKOPION-Intelligence/zkbom-spec) · [`zkbom.com/spec`](https://zkbom.com/spec) |
-| **Air-Gapped HTML Verifier (`v7.4`) & Zero-Upload Browser Validators** | `Apache-2.0` for SKOPION components designated under that license. The verifier also includes third-party components such as [snarkjs 0.7.6 (`GPL-3.0`)](https://github.com/iden3/snarkjs/blob/v0.7.6/COPYING) | [`zkbom.com/verify`](https://zkbom.com/verify) · [`zkbom.com/downloads/`](https://zkbom.com/verify) |
+| **Air-Gapped HTML Verifiers (`v7.4`) & Zero-Upload Browser Validators** | **`zkbom-airgapped-verifier-v7.4-pq.html`**: Apache-2.0 / MIT zero-GPL (PQ-only). **`zkbom-airgapped-verifier-v7.4.html`**: Apache-2.0 SKOPION code + [snarkjs 0.7.6 (`GPL-3.0`)](https://github.com/iden3/snarkjs/blob/v0.7.6/COPYING). Both verify existing artifacts only (non-issuing). | [`zkbom.com/verify`](https://zkbom.com/verify) · [`zkbom.com/downloads/`](https://zkbom.com/verify) |
 | **Enterprise Prover CLI/CI Runner & Kubernetes/Helm/Terraform/MCP Operators** | **Commercial** (Proprietary — **SKOPION Intelligence**) | First contact by email without attachments. The parties sign an NDA before exchanging non-public technical details or files. [hello@zkbom.com](mailto:hello@zkbom.com) / [`zkbom.com/#contact`](https://zkbom.com/#contact) |
 | **Tier-2 Managed Confidential TEE Anchor Portal (Intel TDX / AMD SEV-SNP)** | **Commercial** (Early Access — **SKOPION Intelligence**) | Managed multi-tenant re-proving & SCITT anchoring ([`partners@zkbom.com`](mailto:partners@zkbom.com)) |
 | **Tier-3 Zero-Source Binary & Firmware Forensics** | **Commercial Engagement** (**SKOPION Intelligence**, Germany) | Deterministic binary reconstruction & CRA Audit Dossier sealing via [`skopion.de`](https://skopion.de) |
@@ -154,7 +158,7 @@ ZKBOM maintains a strict institutional boundary between the **open verification 
 
 ## Mandatory EU CRA Legal Boundary
 
-> **Statutory Disclaimer:** Deterministic cryptographic attestation under `ZK-SBOM-PASSPORT` proves artifact integrity and policy satisfaction at timestamp *T* against pinned cryptographic policy bundles. It does not constitute legal advice and **does not replace mandatory conformity assessment by an accredited EU Cyber Resilience Act Notified Body** for Class II or Critical products under Regulation (EU) 2024/2847.
+> **Statutory Disclaimer:** Deterministic cryptographic attestation under `ZK-SBOM-PASSPORT` proves artifact integrity and policy satisfaction at timestamp *T* against pinned cryptographic policy bundles. It does not constitute legal advice and **does not replace mandatory conformity assessment by an accredited EU Cyber Resilience Act Notified Body** for Class II, Critical products, or Class I where required under Art. 32(2) of Regulation (EU) 2024/2847.
 
 ---
 
@@ -165,7 +169,7 @@ Operated and maintained in Germany by **[SKOPION Intelligence](https://skopion.d
 - **BSFZ R&D Attestation:** `BSFZ-Siegel 2026 (§ 2 FZulG)` (German Federal R&D Tax Certification Office)
 - **EU Horizon Europe PIC:** `861665939`
 - **EU Transparency Register:** [`6754991107431-09`](https://transparency-register.europa.eu/apply-or-update/organisation-detail_en?id=6754991107431-09)
-- **Research Provenance:** Zenodo DOI [`10.5281/zenodo.24295340`](https://doi.org/10.5281/zenodo.24295340) · ORCID [`0009-0002-1713-9490`](https://orcid.org/0009-0002-1713-9490)
+- **Research Provenance:** SKOPION Verdict v24.0 (`Zenodo DOI` [`10.5281/zenodo.24295340`](https://doi.org/10.5281/zenodo.24295340)) · ORCID [`0009-0002-1713-9490`](https://orcid.org/0009-0002-1713-9490)
 - **Security Contact (RFC 9116):** [`security@zkbom.com`](mailto:security@zkbom.com) · [`https://zkbom.com/.well-known/security.txt`](https://zkbom.com/.well-known/security.txt)
 - **Official Channels:** [`zkbom.com`](https://zkbom.com) · [`LinkedIn (ZKBOM)`](https://www.linkedin.com/company/zkbom/) · [`Bluesky (@zkbom.com)`](https://bsky.app/profile/zkbom.com) · [`Fediverse (@zkbom@zkbom.com)`](https://social.zkbom.com/@zkbom) · [`RSS Releases`](https://zkbom.com/feed.xml)
 - **Ecosystem Hub:** [skopion.de](https://skopion.de) · [crasteps.eu](https://crasteps.eu) · [nis2steps.eu](https://nis2steps.eu) · [aiactsteps.eu](https://aiactsteps.eu) · [versionsec.com](https://versionsec.com)
