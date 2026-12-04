@@ -53,7 +53,7 @@ Organizations shipping software or connected hardware under **EU Cyber Resilienc
 flowchart LR
     A["Supplier Private BOMs<br/>CycloneDX 1.6/1.7 · SPDX 2.3/3.0.1<br/>CBOM · AI-BOM · OpenVEX v0.2"] -->|"Local build · Zero raw upload"| B["Prover & Signing Custody<br/>128-bit Winterfell STARK + BN254 Poseidon<br/>FIPS 204 ML-DSA-87 + Ed25519 + RFC 3161 TSA"]
     B -->|"Portable cryptographic envelope"| C["ZK-SBOM-PASSPORT v7.4.0<br/>zk-sbom-passport/v1 + EU CRA Dossier<br/>SD-JWT VC + Bitstring Status List"]
-    C -->|"Pinned roots: zk-sbom-trust-pins/v1"| D["Air-Gapped Browser Verifier<br/>1.13 MB HTML · 545 KB STARK WASM<br/>CSP connect-src 'none' · 0 B Egress"]
+    C -->|"Pinned roots: zk-sbom-trust-pins/v1"| D["Air-Gapped Browser Verifier<br/>0.82 MB PQ-Only / 1.13 MB Hybrid HTML · 545 KB STARK WASM<br/>CSP connect-src 'none' · 0 B Egress"]
     D -->|"Deterministic local verify"| E["Audit Verdict<br/>PASS / WARN / FAIL + SHA-256 Receipt<br/>+ Pinned Root Attestation"]
 
     classDef voidNode fill:#080909,stroke:#223644,color:#EBF7F7,stroke-width:1.5px;
