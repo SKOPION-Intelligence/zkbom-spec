@@ -82,10 +82,10 @@ Supports IETF Selective Disclosure JWT Verifiable Credentials (`SD-JWT VC`, RFC 
 ## 5. Air-Gapped Browser Verifier Contract (`connect-src 'none'`)
 
 Published air-gapped releases (see [`../verify/SHA256SUMS.txt`](../verify/SHA256SUMS.txt)) MUST enforce:
-- Single self-contained HTML artifact (`1,184,249 B` in `v7.4.0`, zero external fonts, scripts, images, or remote fetch calls).
+- Single self-contained HTML artifact (`zkbom-airgapped-verifier-v7.4-pq.html`, `854,921 B` in `v7.4.1`, sole public downloadable verifier; zero external fonts, scripts, images, or remote fetch calls). *(Historical note: the retired `v7.4.0` legacy hybrid bundle `zkbom-airgapped-verifier-v7.4.html`, `1,184,249 B`, has been withdrawn from public web distribution.)*
 - Declarative `<meta http-equiv="Content-Security-Policy">` prohibiting outbound network (`connect-src 'none'`, `worker-src blob:` for the bundled `545,381 B` zero-import Rust Winterfell STARK WebAssembly module).
-- Offline browser verification parity across PQ STARK, PLONK BN254, `Ed25519` + `ML-DSA-65/87`, `SD-JWT VC`, RFC 9162 consistency proofs, RFC 3161 TSA DER chains, and EU CRA Audit Dossiers.
-- **Component Licensing & Verification-Only Scope:** SKOPION-authored verifier components designated for open release use Apache-2.0; bundled third-party components retain their own licenses (the downloadable verifier bundles snarkjs 0.7.6 under GPL-3.0). Public examples and the offline verifier verify existing passports only and do not generate or issue new passports.
+- Offline browser verification across PQ STARK (`#requirePqZk` locked enabled), `Ed25519` + `ML-DSA-65/87` (opt-in `#requirePqLevel5` Cat 5 enforcement), `SD-JWT VC`, RFC 9162 consistency proofs, RFC 3161 TSA DER chains, and EU CRA Audit Dossiers *(classical `PLONK BN254` verification was retired from public web distribution with the `v7.4.0` hybrid bundle)*.
+- **Component Licensing & Verification-Only Scope:** SKOPION-authored verifier components designated for open release use Apache-2.0; bundled third-party cryptography in `zkbom-airgapped-verifier-v7.4-pq.html` uses permissive Apache-2.0 / MIT licenses only (`@noble/*`, zero GPL-3.0). *(Historical note: the retired `v7.4.0` legacy hybrid bundle included `snarkjs 0.7.6` / `ffjavascript 0.3.1` under GPL-3.0.)* Public examples and the offline verifier verify existing passports only and do not generate or issue new passports.
 
 ---
 

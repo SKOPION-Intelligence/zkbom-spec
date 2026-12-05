@@ -29,7 +29,7 @@ Security researchers and auditors are invited to report vulnerabilities affectin
    - RFC 3161 ASN.1 DER timestamp parser / X.509 extension or `pathLenConstraint` bypasses (`MAX_DER_DEPTH = 32`)
    - EU DPP `SD-JWT VC` disclosure hashing, Bitstring Status List, DID resolution, or RFC 9162 SCITT consistency proof flaws
 3. **Air-Gapped Web Verifier & Sovereign Edge Infrastructure (`zkbom.com`):**
-   - `connect-src 'none'` / `Content-Security-Policy` bypasses, DOM XSS sinks, or unauthorized outbound network requests in `zkbom-airgapped-verifier-v7.4.html` or any zero-upload validator on [`zkbom.com`](https://zkbom.com)
+   - `connect-src 'none'` / `Content-Security-Policy` bypasses, DOM XSS sinks, or unauthorized outbound network requests in `zkbom-airgapped-verifier-v7.4-pq.html` or any zero-upload validator on [`zkbom.com`](https://zkbom.com)
 
 Out of scope: automated volumetric DoS/flooding against `zkbom.com`, social engineering, and reports lacking a concrete minimal reproduction.
 
