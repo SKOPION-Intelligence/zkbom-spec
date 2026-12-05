@@ -2,7 +2,7 @@
 
 ## 1. Stewardship & Legal Operator
 
-The **ZKBOM** protocol (`ZK-SBOM-PASSPORT v7.4.0`) is developed, maintained, and governed in Germany by:
+The **ZKBOM** protocol (`ZK-SBOM-PASSPORT v7.4.1` · wire spec `v7.4.0`) is developed, maintained, and governed in Germany by:
 
 - **Operator / Maintainer:** SKOPION Intelligence (`Einzelunternehmen`)
 - **Owner / Principal Investigator:** Bartosz Joachimiak
@@ -11,6 +11,7 @@ The **ZKBOM** protocol (`ZK-SBOM-PASSPORT v7.4.0`) is developed, maintained, and
 - **European Institutional Identifiers:** EU Horizon Europe PIC `861665939` · EU Transparency Register [`6754991107431-09`](https://transparency-register.europa.eu/apply-or-update/organisation-detail_en?id=6754991107431-09) · `BSFZ-Siegel 2026 (§ 2 FZulG) for in-house R&D`
 - **Scientific Provenance:** Zenodo DOI [`10.5281/zenodo.24295340`](https://doi.org/10.5281/zenodo.24295340) · ORCID [`0009-0002-1713-9490`](https://orcid.org/0009-0002-1713-9490)
 - **Primary Contact:** [`hello@zkbom.com`](mailto:hello@zkbom.com) · Enterprise & Partnerships: [`partners@zkbom.com`](mailto:partners@zkbom.com) · Security: [`security@zkbom.com`](mailto:security@zkbom.com)
+- **Official Channels:** [`zkbom.com`](https://zkbom.com) · [`GitHub`](https://github.com/SKOPION-Intelligence/zkbom-spec) · [`LinkedIn`](https://www.linkedin.com/company/zkbom/) · [`Bluesky (@zkbom.com)`](https://bsky.app/profile/zkbom.com) · [`Fediverse (@zkbom@zkbom.com)`](https://social.zkbom.com/@zkbom) · [`RSS Releases`](https://zkbom.com/feed.xml)
 
 ---
 

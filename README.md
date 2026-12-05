@@ -1,11 +1,11 @@
 <p align="center">
   <a href="https://zkbom.com">
-    <img src="assets/zkbom-header-1500x500.png" width="100%" alt="ZKBOM — Bioluminescent Proof Atlas · ZK-SBOM-PASSPORT v7.4.0" />
+    <img src="assets/zkbom-header-1500x500.png" width="100%" alt="ZKBOM — Bioluminescent Proof Atlas · ZK-SBOM-PASSPORT v7.4.1" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://zkbom.com/spec"><img src="https://img.shields.io/badge/Protocol-v7.4.0-00E5FF?style=for-the-badge&labelColor=080909" alt="Protocol v7.4.0" /></a>
+  <a href="https://zkbom.com/spec"><img src="https://img.shields.io/badge/Release-v7.4.1_(Wire_v7.4.0)-00E5FF?style=for-the-badge&labelColor=080909" alt="Release v7.4.1 (Wire Spec v7.4.0)" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/Standard-Apache--2.0-00E5FF?style=for-the-badge&labelColor=080909" alt="Standard License Apache-2.0" /></a>
   <a href="./spec/ZK-SBOM-PASSPORT-V7.md"><img src="https://img.shields.io/badge/ZK_Proof-128--bit_Winterfell_STARK-0F1722?style=for-the-badge&labelColor=080909" alt="128-bit Winterfell STARK" /></a>
   <a href="./spec/ZK-SBOM-PASSPORT-V7.md"><img src="https://img.shields.io/badge/PQ_Signature-FIPS_204_ML--DSA--87-0F1722?style=for-the-badge&labelColor=080909" alt="FIPS 204 ML-DSA-87" /></a>
@@ -24,20 +24,24 @@
 
 <p align="center">
   <a href="https://zkbom.com/verify"><strong>Live Air-Gapped Verifier</strong></a> ·
-  <a href="./spec/ZK-SBOM-PASSPORT-V7.md"><strong>Specification v7.4.0</strong></a> ·
+  <a href="./spec/ZK-SBOM-PASSPORT-V7.md"><strong>Specification v7.4.1 (Wire v7.4.0)</strong></a> ·
   <a href="./schemas/"><strong>JSON &amp; OpenAPI Schemas</strong></a> ·
   <a href="./vectors/"><strong>Conformance Vectors</strong></a> ·
   <a href="#open-standard-vs-commercial-licensing"><strong>Licensing Boundary</strong></a> ·
+  <a href="https://www.linkedin.com/company/zkbom/"><strong>LinkedIn</strong></a> ·
+  <a href="https://bsky.app/profile/zkbom.com"><strong>Bluesky</strong></a> ·
+  <a href="https://social.zkbom.com/@zkbom"><strong>Fediverse</strong></a> ·
+  <a href="https://zkbom.com/feed.xml"><strong>RSS</strong></a> ·
   <a href="./SECURITY.md"><strong>Security &amp; Disclosure</strong></a>
 </p>
 
 ---
 
-# ZKBOM (`ZK-SBOM-PASSPORT v7.4.0`) — Open Standard, Wire Schemas & Air-Gapped Integrity
+# ZKBOM (`ZK-SBOM-PASSPORT v7.4.1`) — Open Standard, Wire Schemas & Air-Gapped Integrity
 
 **Cryptographic software, cryptography, AI, and product compliance passports without exposing proprietary dependency graphs or source secrets.**
 
-This repository publishes the canonical **open specification**, **wire JSON/OpenAPI schemas**, **synthetic conformance test vectors**, and **cryptographic checksum manifests** for the **`ZK-SBOM-PASSPORT v7.4.0`** protocol (`Milestone 24 · Round 12 Security Audit`), operated and maintained in Germany by **[SKOPION Intelligence](https://skopion.de)**.
+This repository publishes the canonical **open specification**, **wire JSON/OpenAPI schemas**, **synthetic conformance test vectors**, and **cryptographic checksum manifests** for the **`ZK-SBOM-PASSPORT v7.4.1`** release (`wire spec v7.4.0` · `M24+R12+M25+M26` audit & PQC fail-closed hardening), operated and maintained in Germany by **[SKOPION Intelligence](https://skopion.de)**.
 
 > **Scope of this Repository:** This public repository contains the **Apache-2.0 Open Standard** (specification, canonical schemas, conformance vectors, governance, and offline verifier integrity hashes). The commercial proving runtime, enterprise CI runners, Kubernetes/Helm/Terraform/MCP operators, managed Tier-2 Confidential TEE Anchor Portal, and Tier-3 binary forensics tooling remain proprietary intellectual property of **SKOPION Intelligence**. See [Open Standard vs Commercial Licensing](#open-standard-vs-commercial-licensing) and [GOVERNANCE.md](./GOVERNANCE.md).
 
@@ -47,12 +51,12 @@ This repository publishes the canonical **open specification**, **wire JSON/Open
 
 Organizations shipping software or connected hardware under **EU Cyber Resilience Act (Regulation 2024/2847)**, **BSI TR-03183-2**, **NIS-2 Article 21**, **NSA CNSA 2.0**, or **EU AI Act (2024/1689) Annex IV** face a structural conflict: regulators and OEM buyers demand deterministic supply-chain proof, yet plaintext SBOMs disclose private supplier relationships, exact fork versions, and unpatched attack surfaces.
 
-`ZK-SBOM-PASSPORT v7.4.0` separates **private composition evidence** from **publicly verifiable policy conformance**:
+`ZK-SBOM-PASSPORT v7.4.1` (`wire spec v7.4.0`) separates **private composition evidence** from **publicly verifiable policy conformance**:
 
 ```mermaid
 flowchart LR
     A["Supplier Private BOMs<br/>CycloneDX 1.6/1.7 · SPDX 2.3/3.0.1<br/>CBOM · AI-BOM · OpenVEX v0.2"] -->|"Local build · Zero raw upload"| B["Prover & Signing Custody<br/>128-bit Winterfell STARK + BN254 Poseidon<br/>FIPS 204 ML-DSA-87 + Ed25519 + RFC 3161 TSA"]
-    B -->|"Portable cryptographic envelope"| C["ZK-SBOM-PASSPORT v7.4.0<br/>zk-sbom-passport/v1 + EU CRA Dossier<br/>SD-JWT VC + Bitstring Status List"]
+    B -->|"Portable cryptographic envelope"| C["ZK-SBOM-PASSPORT v7.4.1<br/>wire v7.4.0 · zk-sbom-passport/v1<br/>SD-JWT VC + Bitstring Status List"]
     C -->|"Pinned roots: zk-sbom-trust-pins/v1"| D["Air-Gapped Browser Verifier<br/>0.82 MB PQ-Only Zero-GPL HTML · 545 KB STARK WASM<br/>CSP connect-src 'none' · 0 B Egress"]
     D -->|"Deterministic local verify"| E["Audit Verdict<br/>PASS / WARN / FAIL + SHA-256 Receipt<br/>+ Pinned Root Attestation"]
 
@@ -119,7 +123,7 @@ Online zero-upload validators (executing 100% locally inside browser WebCrypto/W
 
 ## Regulatory & Cryptographic Alignment Matrix
 
-| Regulation / Standard | Enforced Protocol Control (`v7.4.0`) | Wire Binding |
+| Regulation / Standard | Enforced Protocol Control (`v7.4.1` · Wire `v7.4.0`) | Wire Binding |
 | :--- | :--- | :--- |
 | **EU Cyber Resilience Act (2024/2847)** | PSIRT security contact, PURL/CPE coverage, SHA-256/512 digests, RFC 3161 timestamps, portable EU CRA Audit Dossier | [`eu-cra-audit-dossier-v1.schema.json`](./schemas/eu-cra-audit-dossier-v1.schema.json) |
 | **German BSI TR-03183-2** | Supplier metadata completeness, dependency graph resolution, component hash integrity, deterministic policy PIN | [`policy-bundle-v1.schema.json`](./schemas/policy-bundle-v1.schema.json) |
@@ -131,10 +135,10 @@ Online zero-upload validators (executing 100% locally inside browser WebCrypto/W
 
 ---
 
-## Verified Release Benchmarks (`Milestone 24 · Round 12` + `v7.4.1` Maintenance)
+## Verified Release Benchmarks (`v7.4.1` · `M24+R12+M25+M26`)
 
 Metrics below reflect the pre-release engineering gates:
-- **Sequential Verification Gate:** `v7.4.0` (`Milestone 24 · Round 12`): `22/22` test suites (`80/80` tests `PASS`, `0` skipped, `0` failed) across `12` completed multi-model adversarial audit rounds. `v7.4.1` maintenance update: `24/24` suites (`85/85` tests `PASS`, adding M25 PQCA/CBOMkit interoperability and M26 PQC fail-closed hardening + zero-GPL PQ-only verifier verification).
+- **Sequential Verification Gate:** `v7.4.1` (`M24+R12+M25+M26` audit & PQC hardening): **`24/24` suites (`85/85` tests `PASS`, `0` skipped, `0` failed)**, expanding the `v7.4.0` (`Milestone 24 · Round 12`) `22/22` (`80/80`) baseline with M25 PQCA/CBOMkit interoperability, M26 PQC fail-closed defaults, and zero-GPL PQ-only verifier validation.
 - **Zero-CVE Dependency & Rust Hygiene:** `0` npm vulnerabilities (`npm audit`), `0` Cargo advisories across `56` native and `51` `wasm32-unknown-unknown` Rust crates, `0` Clippy warnings (`-D warnings`).
 - **Deterministic Parser Fuzzing:** `5,200` fuzz cases (`10,350` controlled fail-closed rejections across BN254 Poseidon, RFC 3161 ASN.1 DER, SD-JWT, Bitstring Status List, DID, and TAR parsers).
 - **Load & Verification Speed:** `120/120` concurrent HTTP load checks at `38.4 RPS` with token-bucket/semaphore backpressure; `44.1 ms` observed reference benchmark in Chromium WASM for STARK proof verification against `[PINNED_ROOTS]` (`0 B` egress; runtime scales with client CPU).
@@ -148,7 +152,7 @@ ZKBOM maintains a strict institutional boundary between the **open verification 
 
 | Deliverable / Capability | License & Governance | Distribution |
 | :--- | :--- | :--- |
-| **Open Specification (`v7.4.0`), JSON/OpenAPI Schemas & Test Vectors** | **`Apache-2.0`** ([LICENSE](./LICENSE)) | [`SKOPION-Intelligence/zkbom-spec`](https://github.com/SKOPION-Intelligence/zkbom-spec) · [`zkbom.com/spec`](https://zkbom.com/spec) |
+| **Open Specification (`v7.4.1` · wire `v7.4.0`), JSON/OpenAPI Schemas & Test Vectors** | **`Apache-2.0`** ([LICENSE](./LICENSE)) | [`SKOPION-Intelligence/zkbom-spec`](https://github.com/SKOPION-Intelligence/zkbom-spec) · [`zkbom.com/spec`](https://zkbom.com/spec) |
 | **Air-Gapped HTML Verifier (`v7.4-pq`) & Zero-Upload Browser Validators** | **`zkbom-airgapped-verifier-v7.4-pq.html`** (sole public downloadable verifier): Apache-2.0 / MIT third-party cryptography (`@noble/*`, zero GPL-3.0). Legacy hybrid `v7.4.html` (`snarkjs 0.7.6` / `ffjavascript 0.3.1`, GPL-3.0) retired from public web distribution. Verifies existing artifacts only (non-issuing). | [`zkbom.com/verify`](https://zkbom.com/verify) · [`zkbom.com/downloads/`](https://zkbom.com/verify) |
 | **Enterprise Prover CLI/CI Runner & Kubernetes/Helm/Terraform/MCP Operators** | **Commercial** (Proprietary — **SKOPION Intelligence**) | First contact by email without attachments. The parties sign an NDA before exchanging non-public technical details or files. [hello@zkbom.com](mailto:hello@zkbom.com) / [`zkbom.com/#contact`](https://zkbom.com/#contact) |
 | **Tier-2 Managed Confidential TEE Anchor Portal (Intel TDX / AMD SEV-SNP)** | **Commercial** (Early Access — **SKOPION Intelligence**) | Managed multi-tenant re-proving & SCITT anchoring ([`partners@zkbom.com`](mailto:partners@zkbom.com)) |

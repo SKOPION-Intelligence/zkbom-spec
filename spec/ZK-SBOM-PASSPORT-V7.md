@@ -1,9 +1,11 @@
-# ZK-SBOM-PASSPORT Wire & Verification Specification v7.4 (`v7.4.0`)
+# ZK-SBOM-PASSPORT Wire & Verification Specification v7.4.1 (Wire Spec v7.4.0)
 
-- **Protocol Version:** `7.4.0` (`Milestone 24 · Round 12 Security Audit Baseline`)
+- **Release Version:** `7.4.1` (`M24+R12+M25+M26` Audit & Fail-Closed PQC Hardening)
+- **Wire Protocol Baseline:** `7.4.0` (`Milestone 24 · Round 12 Security Audit Baseline`)
 - **Open Standard License:** Apache-2.0 ([`../LICENSE`](../LICENSE)) for specification text, canonical JSON/OpenAPI schemas, conformance vectors, and the Air-Gapped Verifier verification contract
 - **Commercial Implementations:** Proprietary Enterprise Prover CLI/CI Runner, Kubernetes/Helm/Terraform/MCP Operators, Tier-2 Managed Confidential TEE Portal, and Tier-3 Zero-Source Forensics are licensed commercially by **SKOPION Intelligence** (`https://skopion.de` / `https://zkbom.com/#contact`)
 - **Canonical Schemas:** [`../schemas/`](../schemas/) (`https://zkbom.com/schemas/`)
+- **Official Channels:** [`zkbom.com`](https://zkbom.com) · [`GitHub`](https://github.com/SKOPION-Intelligence/zkbom-spec) · [`LinkedIn`](https://www.linkedin.com/company/zkbom/) · [`Bluesky (@zkbom.com)`](https://bsky.app/profile/zkbom.com) · [`Fediverse (@zkbom@zkbom.com)`](https://social.zkbom.com/@zkbom) · [`Zenodo DOI`](https://doi.org/10.5281/zenodo.24295340) · [`ORCID`](https://orcid.org/0009-0002-1713-9490) · [`RSS`](https://zkbom.com/feed.xml)
 
 ---
 
