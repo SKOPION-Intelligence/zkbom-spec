@@ -62,7 +62,7 @@ EU Cyber Resilience Act (Regulation 2024/2847) and BSI TR-03183-2 audit bundles 
 2. **X.509 Chain Hygiene:** Unknown critical extensions MUST cause rejection; `KeyUsage`, `BasicConstraints.pathLenConstraint`, intermediate `nowMs` validity windows, CMS `SignedData` `digestAlgorithms` membership, `TSTInfo` nonces, and RSA PKCS#1 v1.5 / ECDSA P1363 / Ed25519 signatures MUST verify deterministically offline.
 
 ### 3.3 EU ESPR Digital Product Passports ([`eu-dpp-vc-v2.schema.json`](../schemas/eu-dpp-vc-v2.schema.json))
-Supports IETF Selective Disclosure JWT Verifiable Credentials (`SD-JWT VC`, RFC 9901) paired with GS1 Digital Link QR URIs (`/01/<GTIN>/21/<serial>`):
+Supports IETF Selective Disclosure JWT Verifiable Credentials (`SD-JWT VC`, RFC 9901) paired with ISO/IEC 15459 or optional GS1 Digital Link QR URIs (`/01/<GTIN>/21/<serial>`; GS1 is one supported encoding option, not mandated by Reg. (EU) 2023/1542 Art. 77):
 - Selective claims hash via SHA-256 over raw Base64URL disclosure strings and verify membership inside `payload._sd` with fail-closed artifact digest cross-checking against `passport.artifact_sha256`.
 - W3C VC 2.0 Bitstring Status List v1.0 (`status_issuer_keys`) and `did:key` / `did:web` resolution are enforced alongside RFC 9162 SCITT log consistency proofs (`<= 128` path entries) and tenant revocation gates (`pinnedRevocationKeys`).
 

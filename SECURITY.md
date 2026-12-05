@@ -10,7 +10,7 @@ Official RFC 9116 disclosure manifest: [`https://zkbom.com/.well-known/security.
 
 | Protocol Version | Security Support Status | Baseline Guarantee |
 | :--- | :--- | :--- |
-| `7.4.x` (`v7.4.0`) | Supported | Active release: fail-closed `zk-sbom-trust-pins/v1` parity, Round 12 DoS/ASN.1/DER/mTLS hardening, zero-import `545,381 B` STARK WASM verifier, `0` known npm/Cargo advisories |
+| `7.4.x` (`v7.4.0` spec · `v7.4.1` release) | Supported | Active release: sole public zero-GPL PQ-only offline verifier (`zkbom-airgapped-verifier-v7.4-pq.html`, `854,921 B`), fail-closed `zk-sbom-trust-pins/v1` parity, Round 12 DoS/ASN.1/DER/mTLS hardening, M25/M26 PQC hardening (`24/24` suites / `85/85` tests `PASS`), zero-import `545,381 B` STARK WASM verifier, `0` known npm/Cargo advisories |
 | `7.3.x` | Critical security fixes only | Upgrade to `7.4.0` for Zero-TOFU `zk-sbom-trust-pins/v1` enforcement, Ingress HTTPS re-encryption, and leaf-DER TLS pinning |
 | `< 7.3.0` | End of Life | Unsupported; upgrade to `7.4.x` |
 
