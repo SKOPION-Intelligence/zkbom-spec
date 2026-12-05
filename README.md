@@ -53,7 +53,7 @@ Organizations shipping software or connected hardware under **EU Cyber Resilienc
 flowchart LR
     A["Supplier Private BOMs<br/>CycloneDX 1.6/1.7 · SPDX 2.3/3.0.1<br/>CBOM · AI-BOM · OpenVEX v0.2"] -->|"Local build · Zero raw upload"| B["Prover & Signing Custody<br/>128-bit Winterfell STARK + BN254 Poseidon<br/>FIPS 204 ML-DSA-87 + Ed25519 + RFC 3161 TSA"]
     B -->|"Portable cryptographic envelope"| C["ZK-SBOM-PASSPORT v7.4.0<br/>zk-sbom-passport/v1 + EU CRA Dossier<br/>SD-JWT VC + Bitstring Status List"]
-    C -->|"Pinned roots: zk-sbom-trust-pins/v1"| D["Air-Gapped Browser Verifier<br/>0.82 MB PQ-Only / 1.13 MB Hybrid HTML · 545 KB STARK WASM<br/>CSP connect-src 'none' · 0 B Egress"]
+    C -->|"Pinned roots: zk-sbom-trust-pins/v1"| D["Air-Gapped Browser Verifier<br/>0.82 MB PQ-Only Zero-GPL HTML · 545 KB STARK WASM<br/>CSP connect-src 'none' · 0 B Egress"]
     D -->|"Deterministic local verify"| E["Audit Verdict<br/>PASS / WARN / FAIL + SHA-256 Receipt<br/>+ Pinned Root Attestation"]
 
     classDef voidNode fill:#080909,stroke:#223644,color:#EBF7F7,stroke-width:1.5px;
@@ -73,7 +73,7 @@ All published schemas in [`schemas/`](./schemas/) are byte-for-byte identical to
 | [`schemas/zk-sbom-passport-v1.schema.json`](./schemas/zk-sbom-passport-v1.schema.json) | Core single-artifact STARK/PLONK passport, dual `Ed25519 + ML-DSA-65/87` signatures, `did:key`/`did:web` VC 2.0, Bitstring Status List | `12,696` | [`zkbom.com/schemas/zk-sbom-passport-v1.schema.json`](https://zkbom.com/schemas/zk-sbom-passport-v1.schema.json) |
 | [`schemas/composite-passport-v1.schema.json`](./schemas/composite-passport-v1.schema.json) | Recursive multi-artifact dependency DAG aggregation (`16,384`-node fail-closed traversal cap) | `6,279` | [`zkbom.com/schemas/composite-passport-v1.schema.json`](https://zkbom.com/schemas/composite-passport-v1.schema.json) |
 | [`schemas/eu-cra-audit-dossier-v1.schema.json`](./schemas/eu-cra-audit-dossier-v1.schema.json) | Portable EU CRA (2024/2847) & BSI TR-03183-2 audit bundle with RFC 3161 TSA token & trust-pin binding | `5,116` | [`zkbom.com/schemas/eu-cra-audit-dossier-v1.schema.json`](https://zkbom.com/schemas/eu-cra-audit-dossier-v1.schema.json) |
-| [`schemas/eu-dpp-vc-v2.schema.json`](./schemas/eu-dpp-vc-v2.schema.json) | EU ESPR Digital Product Passport (`SD-JWT VC` RFC 9901 + GS1 Digital Link `/01/<GTIN>/21/<serial>`) | `6,165` | [`zkbom.com/schemas/eu-dpp-vc-v2.schema.json`](https://zkbom.com/schemas/eu-dpp-vc-v2.schema.json) |
+| [`schemas/eu-dpp-vc-v2.schema.json`](./schemas/eu-dpp-vc-v2.schema.json) | EU ESPR &amp; Battery Passport DPP (`SD-JWT VC` RFC 9901 + ISO/IEC 15459 / optional GS1 Digital Link `/01/<GTIN>/21/<serial>`) | `6,165` | [`zkbom.com/schemas/eu-dpp-vc-v2.schema.json`](https://zkbom.com/schemas/eu-dpp-vc-v2.schema.json) |
 | [`schemas/policy-bundle-v1.schema.json`](./schemas/policy-bundle-v1.schema.json) | Signed procurement compliance policy (KEV exclusions, copyleft license gates, PQ security levels) | `5,362` | [`zkbom.com/schemas/policy-bundle-v1.schema.json`](https://zkbom.com/schemas/policy-bundle-v1.schema.json) |
 | [`schemas/openapi-v3.yaml`](./schemas/openapi-v3.yaml) | Anchor Portal, SCITT RFC 9162 consistency proof, PKCE OIDC, and Tenant RBAC API contract (OpenAPI 3.1) | `7,167` | [`zkbom.com/schemas/openapi-v3.yaml`](https://zkbom.com/schemas/openapi-v3.yaml) |
 
@@ -87,22 +87,22 @@ cd schemas && sha256sum -c SHA256SUMS.txt
 
 ## Offline Air-Gapped Verifier Verification
 
-Every release publishes two standalone, single-file offline HTML verifiers (both embedding the `545,381`-byte zero-import Rust Winterfell STARK WebAssembly module) designed for classified or air-gapped procurement stations with `Content-Security-Policy: connect-src 'none'`:
-- **`zkbom-airgapped-verifier-v7.4-pq.html`** (`854,921` bytes — **Primary PQ-Only, Zero-GPL**): strips classical BN254 PLONK/`snarkjs` dependencies and verifies PQ STARK + ML-DSA-87/65 artifacts under permissive Apache-2.0 / MIT third-party cryptography.
-- **`zkbom-airgapped-verifier-v7.4.html`** (`1,184,249` bytes — **Legacy Hybrid**): additionally bundles `snarkjs 0.7.6` (`GPL-3.0`) for backwards-compatible PLONK BN254 checks.
+ZKBOM publishes a single standalone offline HTML verifier (embedding the `545,381`-byte zero-import Rust Winterfell STARK WebAssembly module) designed for classified or air-gapped procurement stations with `Content-Security-Policy: connect-src 'none'`:
+- **`zkbom-airgapped-verifier-v7.4-pq.html`** (`854,921` bytes — **Sole Public Download, PQ-Only Zero-GPL**): strips classical BN254 PLONK/`snarkjs`/`ffjavascript` dependencies and verifies PQ STARK + ML-DSA-87/65 artifacts under permissive Apache-2.0 / MIT third-party cryptography (`@noble/*`).
+- **Retired Legacy Hybrid Bundle (`zkbom-airgapped-verifier-v7.4.html`):** Previously bundled `snarkjs 0.7.6` / `ffjavascript 0.3.1` (`GPL-3.0`); retired from public web distribution to eliminate GPL-3.0 distribution ambiguity.
 
-Both bundles validate existing artifacts offline only and do not generate or issue passports. Verify authenticity before moving either artifact onto an offline workstation:
+The public verifier validates existing artifacts offline only and does not generate or issue passports. **Fail-Closed Verifier Controls:** `#requirePqZk` (STARK-only, rejecting classical proofs) is locked enabled (`checked disabled`); `#requirePqLevel5` (`ML-DSA-87` Category 5 only, whereas default accepts `ML-DSA-65`/`ML-DSA-87`) is an explicit opt-in UI checkbox (enforced by default in enterprise Helm/Terraform configs); enterprise acceptance requires uploading a pinned `zk-sbom-trust-pins/v1` file (`[PINNED_ROOTS]`), whereas unpinned checks report `VALID [TOFU_UNPINNED]`.
+
+Verify authenticity before moving the artifact onto an offline workstation:
 
 ```bash
 curl -fsSLO https://zkbom.com/downloads/zkbom-airgapped-verifier-v7.4-pq.html
-curl -fsSLO https://zkbom.com/downloads/zkbom-airgapped-verifier-v7.4.html
-curl -fsSL  https://zkbom.com/downloads/SHA256SUMS.txt | sha256sum -c - --ignore-missing
+curl -fsSL  https://zkbom.com/downloads/SHA256SUMS.txt | sha256sum -c -
 ```
 
-Expected pinned digests inside [`verify/SHA256SUMS.txt`](./verify/SHA256SUMS.txt):
+Expected pinned digest inside [`verify/SHA256SUMS.txt`](./verify/SHA256SUMS.txt):
 
 ```text
-39a32595845bbc422942db4d8d730c164da9d1686ca22f0fe9b1101a0f2e493e  zkbom-airgapped-verifier-v7.4.html
 0c81f371af6013d23ff95f5b2f3fd27e87f437c9adf1bbf1a9f27a8d96c44df4  zkbom-airgapped-verifier-v7.4-pq.html
 ```
 
@@ -113,7 +113,7 @@ Online zero-upload validators (executing 100% locally inside browser WebCrypto/W
 - [CISA KEV & OpenVEX v0.2.0 Matcher](https://zkbom.com/cisa-kev)
 - [CBOM & Post-Quantum CNSA 2.0 / FIPS 204 Auditor](https://zkbom.com/cbom-validator)
 - [EU AI Act Annex IV AI-BOM Validator](https://zkbom.com/aibom)
-- [EU ESPR DPP SD-JWT VC & GS1 Digital Link Verifier](https://zkbom.com/dpp-verifier)
+- [EU ESPR / Battery DPP SD-JWT VC & ISO/IEC 15459 / GS1 Verifier](https://zkbom.com/dpp-verifier)
 
 ---
 
@@ -127,14 +127,14 @@ Online zero-upload validators (executing 100% locally inside browser WebCrypto/W
 | **CISA KEV & OpenVEX v0.2.0** | Epoch/prerelease-aware range checks with signed `not_affected` justification suppression inside ZK witnesses | [`policy-bundle-v1.schema.json`](./schemas/policy-bundle-v1.schema.json) |
 | **NIST FIPS 203/204 & NSA CNSA 2.0** | Hybrid `Ed25519 + ML-DSA-87` Cat 5 (`COSE_ALG=-50`), clean-room BN254 Poseidon, CBOM classical-transition audit | [`spec/ZK-SBOM-PASSPORT-V7.md`](./spec/ZK-SBOM-PASSPORT-V7.md) |
 | **EU AI Act (2024/1689) Annex IV** | Model card lineage, weights SHA-256 commitment, dataset license provenance, human oversight disclosure | [AI-BOM Validator](https://zkbom.com/aibom) |
-| **EU ESPR Digital Product Passport** | Selective-disclosure IETF `SD-JWT VC` (`_sd` SHA-256 commitments) + GS1 Digital Link `/01/<GTIN>/21/<serial>` | [`eu-dpp-vc-v2.schema.json`](./schemas/eu-dpp-vc-v2.schema.json) |
+| **EU ESPR / Battery DPP** | Selective-disclosure IETF `SD-JWT VC` (`_sd` SHA-256 commitments) + ISO/IEC 15459 / optional GS1 Digital Link `/01/<GTIN>/21/<serial>` (Reg. (EU) 2023/1542 Art. 77 applies from 18 Feb 2027 to LMT, industrial > 2 kWh, and EV batteries) | [`eu-dpp-vc-v2.schema.json`](./schemas/eu-dpp-vc-v2.schema.json) |
 
 ---
 
-## Verified Release Benchmarks (`Milestone 24 · Round 12`)
+## Verified Release Benchmarks (`Milestone 24 · Round 12` + `v7.4.1` Maintenance)
 
-Metrics below reflect the pre-release engineering gate for protocol version `7.4.0`:
-- **Sequential Verification Gate:** `22/22` test suites (`80/80` tests `PASS`, `0` skipped, `0` failed) across `12` completed multi-model adversarial audit rounds.
+Metrics below reflect the pre-release engineering gates:
+- **Sequential Verification Gate:** `v7.4.0` (`Milestone 24 · Round 12`): `22/22` test suites (`80/80` tests `PASS`, `0` skipped, `0` failed) across `12` completed multi-model adversarial audit rounds. `v7.4.1` maintenance update: `24/24` suites (`85/85` tests `PASS`, adding M25 PQCA/CBOMkit interoperability and M26 PQC fail-closed hardening + zero-GPL PQ-only verifier verification).
 - **Zero-CVE Dependency & Rust Hygiene:** `0` npm vulnerabilities (`npm audit`), `0` Cargo advisories across `56` native and `51` `wasm32-unknown-unknown` Rust crates, `0` Clippy warnings (`-D warnings`).
 - **Deterministic Parser Fuzzing:** `5,200` fuzz cases (`10,350` controlled fail-closed rejections across BN254 Poseidon, RFC 3161 ASN.1 DER, SD-JWT, Bitstring Status List, DID, and TAR parsers).
 - **Load & Verification Speed:** `120/120` concurrent HTTP load checks at `38.4 RPS` with token-bucket/semaphore backpressure; `44.1 ms` observed reference benchmark in Chromium WASM for STARK proof verification against `[PINNED_ROOTS]` (`0 B` egress; runtime scales with client CPU).
@@ -149,7 +149,7 @@ ZKBOM maintains a strict institutional boundary between the **open verification 
 | Deliverable / Capability | License & Governance | Distribution |
 | :--- | :--- | :--- |
 | **Open Specification (`v7.4.0`), JSON/OpenAPI Schemas & Test Vectors** | **`Apache-2.0`** ([LICENSE](./LICENSE)) | [`SKOPION-Intelligence/zkbom-spec`](https://github.com/SKOPION-Intelligence/zkbom-spec) · [`zkbom.com/spec`](https://zkbom.com/spec) |
-| **Air-Gapped HTML Verifiers (`v7.4`) & Zero-Upload Browser Validators** | **`zkbom-airgapped-verifier-v7.4-pq.html`**: Apache-2.0 / MIT zero-GPL (PQ-only). **`zkbom-airgapped-verifier-v7.4.html`**: Apache-2.0 SKOPION code + [snarkjs 0.7.6 (`GPL-3.0`)](https://github.com/iden3/snarkjs/blob/v0.7.6/COPYING). Both verify existing artifacts only (non-issuing). | [`zkbom.com/verify`](https://zkbom.com/verify) · [`zkbom.com/downloads/`](https://zkbom.com/verify) |
+| **Air-Gapped HTML Verifier (`v7.4-pq`) & Zero-Upload Browser Validators** | **`zkbom-airgapped-verifier-v7.4-pq.html`** (sole public downloadable verifier): Apache-2.0 / MIT third-party cryptography (`@noble/*`, zero GPL-3.0). Legacy hybrid `v7.4.html` (`snarkjs 0.7.6` / `ffjavascript 0.3.1`, GPL-3.0) retired from public web distribution. Verifies existing artifacts only (non-issuing). | [`zkbom.com/verify`](https://zkbom.com/verify) · [`zkbom.com/downloads/`](https://zkbom.com/verify) |
 | **Enterprise Prover CLI/CI Runner & Kubernetes/Helm/Terraform/MCP Operators** | **Commercial** (Proprietary — **SKOPION Intelligence**) | First contact by email without attachments. The parties sign an NDA before exchanging non-public technical details or files. [hello@zkbom.com](mailto:hello@zkbom.com) / [`zkbom.com/#contact`](https://zkbom.com/#contact) |
 | **Tier-2 Managed Confidential TEE Anchor Portal (Intel TDX / AMD SEV-SNP)** | **Commercial** (Early Access — **SKOPION Intelligence**) | Managed multi-tenant re-proving & SCITT anchoring ([`partners@zkbom.com`](mailto:partners@zkbom.com)) |
 | **Tier-3 Zero-Source Binary & Firmware Forensics** | **Commercial Engagement** (**SKOPION Intelligence**, Germany) | Deterministic binary reconstruction & CRA Audit Dossier sealing via [`skopion.de`](https://skopion.de) |
@@ -166,7 +166,7 @@ ZKBOM maintains a strict institutional boundary between the **open verification 
 
 Operated and maintained in Germany by **[SKOPION Intelligence](https://skopion.de)** (`Einzelunternehmen`, Owner: Bartosz Joachimiak, Nobelstr. 3-5, 41189 Mönchengladbach, Germany):
 - **VAT ID (§ 27a UStG):** `DE297106209` · **Business ID (§ 139c AO):** `DE297106209-00001`
-- **BSFZ R&D Attestation:** `BSFZ-Siegel 2026 (§ 2 FZulG)` (German Federal R&D Tax Certification Office)
+- **BSFZ R&D Attestation:** `BSFZ-Siegel 2026 (§ 2 FZulG) for in-house R&D` (German Federal R&D Tax Certification Office — refers strictly to in-house R&D, not certification of commercial offerings)
 - **EU Horizon Europe PIC:** `861665939`
 - **EU Transparency Register:** [`6754991107431-09`](https://transparency-register.europa.eu/apply-or-update/organisation-detail_en?id=6754991107431-09)
 - **Research Provenance:** SKOPION Verdict v24.0 (`Zenodo DOI` [`10.5281/zenodo.24295340`](https://doi.org/10.5281/zenodo.24295340)) · ORCID [`0009-0002-1713-9490`](https://orcid.org/0009-0002-1713-9490)

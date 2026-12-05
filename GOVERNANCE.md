@@ -8,7 +8,7 @@ The **ZKBOM** protocol (`ZK-SBOM-PASSPORT v7.4.0`) is developed, maintained, and
 - **Owner / Principal Investigator:** Bartosz Joachimiak
 - **Address:** Nobelstr. 3-5, 41189 Mönchengladbach, Germany
 - **Tax & Business Identifiers:** VAT ID (§ 27a UStG) `DE297106209` · Business ID (§ 139c AO) `DE297106209-00001`
-- **European Institutional Identifiers:** EU Horizon Europe PIC `861665939` · EU Transparency Register [`6754991107431-09`](https://transparency-register.europa.eu/apply-or-update/organisation-detail_en?id=6754991107431-09) · BSFZ R&D Seal 2026 (§ 2 FZulG)
+- **European Institutional Identifiers:** EU Horizon Europe PIC `861665939` · EU Transparency Register [`6754991107431-09`](https://transparency-register.europa.eu/apply-or-update/organisation-detail_en?id=6754991107431-09) · `BSFZ-Siegel 2026 (§ 2 FZulG) for in-house R&D`
 - **Scientific Provenance:** Zenodo DOI [`10.5281/zenodo.24295340`](https://doi.org/10.5281/zenodo.24295340) · ORCID [`0009-0002-1713-9490`](https://orcid.org/0009-0002-1713-9490)
 - **Primary Contact:** [`hello@zkbom.com`](mailto:hello@zkbom.com) · Enterprise & Partnerships: [`partners@zkbom.com`](mailto:partners@zkbom.com) · Security: [`security@zkbom.com`](mailto:security@zkbom.com)
 
@@ -24,7 +24,7 @@ ZKBOM preserves ecosystem neutrality by keeping **verification, wire interoperab
 - Synthetic conformance test vectors in [`vectors/`](./vectors/)
 - SKOPION-authored components designated for Apache-2.0 release in the air-gapped verifier and zero-upload browser validators.
 
-Bundled third-party components retain their own licenses. The primary PQ-only verifier (`zkbom-airgapped-verifier-v7.4-pq.html`) removes all classical BN254/`snarkjs` code and ships strictly under Apache-2.0 / MIT compatible third-party cryptography; the legacy hybrid verifier (`zkbom-airgapped-verifier-v7.4.html`) additionally includes snarkjs 0.7.6, distributed under [GPL-3.0](https://github.com/iden3/snarkjs/blob/v0.7.6/COPYING). Both bundles verify existing artifacts offline only and do not generate or issue passports.
+Bundled third-party components retain their own licenses. The sole public downloadable offline verifier (`zkbom-airgapped-verifier-v7.4-pq.html`, `854,921` bytes) removes all classical BN254/`snarkjs`/`ffjavascript` dependencies and ships strictly under Apache-2.0 / MIT compatible third-party cryptography (`@noble/*`, zero GPL-3.0). The legacy hybrid verifier (`zkbom-airgapped-verifier-v7.4.html`, `snarkjs 0.7.6` / `ffjavascript 0.3.1`, GPL-3.0) has been retired from public web distribution. The public verifier validates existing artifacts offline only and does not generate or issue passports. In-browser UI controls enforce `#requirePqZk` locked enabled (`checked disabled`), provide `#requirePqLevel5` (`ML-DSA-87` Cat 5) as an opt-in checkbox (enforced by default in enterprise Helm/Terraform configs), and require uploading pinned `zk-sbom-trust-pins/v1` trust roots (`[PINNED_ROOTS]`, otherwise `VALID [TOFU_UNPINNED]`).
 
 ### Proprietary Commercial Intellectual Property (SKOPION Intelligence — Not Licensed Under Apache-2.0)
 - Commercial `zkpass` Prover engine, CI/CD runner distributions, and Rust STARK/Poseidon prover source code
